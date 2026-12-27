@@ -10,7 +10,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 
 from mlquality.evaluation import ModelEvaluator
-from mlquality.evaluation.regression import evaluate_regression
+from mlquality.evaluation.regression import RegressionMetricsResult, evaluate_regression
 from mlquality.utils.exceptions import DataValidationError, ModelEvaluationError
 
 
@@ -27,6 +27,7 @@ class TestRegressionEvaluation(unittest.TestCase):
         )
         self.assertEqual(res.task, "regression")
         m = res.metrics()
+        assert isinstance(m, RegressionMetricsResult)
         self.assertGreater(m.r2, 0.8)
         self.assertAlmostEqual(m.rmse ** 2, m.mse, places=5)
         self.assertIsNotNone(res.train_test_comparison())

@@ -1,0 +1,550 @@
+{
+  "quality_score": {
+    "overall_score": 86.8,
+    "grade": "B",
+    "component_scores": {
+      "completeness": 93.7,
+      "uniqueness": 98.06,
+      "validity": 70.0,
+      "outlier_stability": 84.89
+    },
+    "deductions": [
+      "Missing values: 3.15% of cells missing.",
+      "Duplicate rows: 5,268 (0.97%).",
+      "Validation/consistency: 2 column(s) flagged.",
+      "Potential outliers: 98,246 observations flagged for review."
+    ]
+  },
+  "dataset_profile": {
+    "rows": 541909,
+    "columns": 8,
+    "memory_bytes": 34682308,
+    "memory_mb": 33.0756,
+    "column_types": {
+      "numeric": [
+        "Quantity",
+        "UnitPrice",
+        "CustomerID"
+      ],
+      "categorical": [
+        "InvoiceNo",
+        "StockCode",
+        "Description",
+        "Country"
+      ],
+      "datetime": [
+        "InvoiceDate"
+      ],
+      "boolean": []
+    },
+    "column_profiles": [
+      {
+        "column": "InvoiceNo",
+        "dtype": "object",
+        "kind": "categorical",
+        "count": 541909,
+        "missing": 0,
+        "unique": 25900,
+        "mean": null,
+        "std": null,
+        "min": null,
+        "q25": null,
+        "median": null,
+        "q75": null,
+        "max": null,
+        "skewness": null,
+        "top_value": 573585,
+        "top_freq": 1114
+      },
+      {
+        "column": "StockCode",
+        "dtype": "object",
+        "kind": "categorical",
+        "count": 541909,
+        "missing": 0,
+        "unique": 4070,
+        "mean": null,
+        "std": null,
+        "min": null,
+        "q25": null,
+        "median": null,
+        "q75": null,
+        "max": null,
+        "skewness": null,
+        "top_value": "85123A",
+        "top_freq": 2313
+      },
+      {
+        "column": "Description",
+        "dtype": "object",
+        "kind": "categorical",
+        "count": 540455,
+        "missing": 1454,
+        "unique": 4223,
+        "mean": null,
+        "std": null,
+        "min": null,
+        "q25": null,
+        "median": null,
+        "q75": null,
+        "max": null,
+        "skewness": null,
+        "top_value": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "top_freq": 2369
+      },
+      {
+        "column": "Quantity",
+        "dtype": "int64",
+        "kind": "numeric",
+        "count": 541909,
+        "missing": 0,
+        "unique": 722,
+        "mean": 9.55225,
+        "std": 218.081158,
+        "min": -80995.0,
+        "q25": 1.0,
+        "median": 3.0,
+        "q75": 10.0,
+        "max": 80995.0,
+        "skewness": -0.264076,
+        "top_value": null,
+        "top_freq": null
+      },
+      {
+        "column": "InvoiceDate",
+        "dtype": "datetime64[us]",
+        "kind": "datetime",
+        "count": 541909,
+        "missing": 0,
+        "unique": 23260,
+        "mean": null,
+        "std": null,
+        "min": null,
+        "q25": null,
+        "median": null,
+        "q75": null,
+        "max": null,
+        "skewness": null,
+        "top_value": "2011-10-31T14:41:00",
+        "top_freq": 1114
+      },
+      {
+        "column": "UnitPrice",
+        "dtype": "float64",
+        "kind": "numeric",
+        "count": 541909,
+        "missing": 0,
+        "unique": 1630,
+        "mean": 4.611114,
+        "std": 96.759853,
+        "min": -11062.06,
+        "q25": 1.25,
+        "median": 2.08,
+        "q75": 4.13,
+        "max": 38970.0,
+        "skewness": 186.506972,
+        "top_value": null,
+        "top_freq": null
+      },
+      {
+        "column": "CustomerID",
+        "dtype": "float64",
+        "kind": "numeric",
+        "count": 406829,
+        "missing": 135080,
+        "unique": 4372,
+        "mean": 15287.69057,
+        "std": 1713.600303,
+        "min": 12346.0,
+        "q25": 13953.0,
+        "median": 15152.0,
+        "q75": 16791.0,
+        "max": 18287.0,
+        "skewness": 0.029835,
+        "top_value": null,
+        "top_freq": null
+      },
+      {
+        "column": "Country",
+        "dtype": "str",
+        "kind": "categorical",
+        "count": 541909,
+        "missing": 0,
+        "unique": 38,
+        "mean": null,
+        "std": null,
+        "min": null,
+        "q25": null,
+        "median": null,
+        "q75": null,
+        "max": null,
+        "skewness": null,
+        "top_value": "United Kingdom",
+        "top_freq": 495478
+      }
+    ],
+    "correlations": {
+      "method": "spearman",
+      "threshold": 0.8,
+      "numeric_columns": [
+        "Quantity",
+        "UnitPrice",
+        "CustomerID"
+      ],
+      "high_correlation_pairs": [],
+      "correlation_matrix": {
+        "Quantity": {
+          "Quantity": 1.0,
+          "UnitPrice": -0.38540705120704716,
+          "CustomerID": -0.14112352161735714
+        },
+        "UnitPrice": {
+          "Quantity": -0.38540705120704716,
+          "UnitPrice": 1.0,
+          "CustomerID": -0.01325528259013803
+        },
+        "CustomerID": {
+          "Quantity": -0.14112352161735714,
+          "UnitPrice": -0.01325528259013803,
+          "CustomerID": 1.0
+        }
+      }
+    },
+    "target_analysis": null
+  },
+  "missing_values": {
+    "total_rows": 541909,
+    "total_columns": 8,
+    "total_cells": 4335272,
+    "total_missing": 136534,
+    "overall_missing_percentage": 3.1494,
+    "columns_with_missing": 2,
+    "columns": [
+      {
+        "column": "CustomerID",
+        "missing_count": 135080,
+        "missing_percentage": 24.9267,
+        "dtype": "float64",
+        "severity": "warning"
+      },
+      {
+        "column": "Description",
+        "missing_count": 1454,
+        "missing_percentage": 0.2683,
+        "dtype": "object",
+        "severity": "low"
+      },
+      {
+        "column": "InvoiceNo",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "dtype": "object",
+        "severity": "none"
+      },
+      {
+        "column": "StockCode",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "dtype": "object",
+        "severity": "none"
+      },
+      {
+        "column": "Quantity",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "dtype": "int64",
+        "severity": "none"
+      },
+      {
+        "column": "InvoiceDate",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "dtype": "datetime64[us]",
+        "severity": "none"
+      },
+      {
+        "column": "UnitPrice",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "dtype": "float64",
+        "severity": "none"
+      },
+      {
+        "column": "Country",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "dtype": "str",
+        "severity": "none"
+      }
+    ]
+  },
+  "duplicates": {
+    "total_rows": 541909,
+    "duplicate_count": 5268,
+    "duplicate_percentage": 0.9721,
+    "unique_row_count": 536641,
+    "exact_duplicate_groups": 4879,
+    "subset": null,
+    "keep": "first",
+    "sample_duplicate_indices": [
+      517,
+      527,
+      537,
+      539,
+      555,
+      587,
+      589,
+      594,
+      598,
+      600,
+      601,
+      604,
+      605,
+      616,
+      617,
+      618,
+      620,
+      758,
+      831,
+      835,
+      852,
+      859,
+      891,
+      1061,
+      1067,
+      1140,
+      1153,
+      1159,
+      1165,
+      1166,
+      1167,
+      1169,
+      1172,
+      1179,
+      1205,
+      1222,
+      2002,
+      2015,
+      2019,
+      2020,
+      2085,
+      2106,
+      2195,
+      2213,
+      3541,
+      3553,
+      3571,
+      3589,
+      3590,
+      3595,
+      3596,
+      3601,
+      4004,
+      4121,
+      4122,
+      4133,
+      4142,
+      4145,
+      4147,
+      4156,
+      4158,
+      4598,
+      4601,
+      4627,
+      4632,
+      4633,
+      4638,
+      4639,
+      4641,
+      4642,
+      4648,
+      4658,
+      4659,
+      4663,
+      4672,
+      4675,
+      4687,
+      4716,
+      4720,
+      5171,
+      5173,
+      5202,
+      5204,
+      5210,
+      5213,
+      5460,
+      5481,
+      5487,
+      5489,
+      5491,
+      5492,
+      5705,
+      5717,
+      5726,
+      5729,
+      5732,
+      5743,
+      6435,
+      6448,
+      6470
+    ]
+  },
+  "outliers": {
+    "method": "iqr",
+    "threshold": 1.5,
+    "total_rows": 541909,
+    "columns_analyzed": 3,
+    "total_outlier_observations": 98246,
+    "note": "Outliers indicate statistically unusual observations under the chosen method and are not automatically classified as data errors.",
+    "columns": [
+      {
+        "column": "Quantity",
+        "method": "iqr",
+        "non_null_count": 541909,
+        "outlier_count": 58619,
+        "outlier_percentage": 10.8171,
+        "lower_bound": -12.5,
+        "upper_bound": 23.5,
+        "min_outlier": -80995.0,
+        "max_outlier": 80995.0,
+        "sample_indices": [
+          9,
+          26,
+          27,
+          30,
+          31,
+          32,
+          34,
+          35,
+          36,
+          37,
+          39,
+          40,
+          42,
+          43,
+          44,
+          46,
+          65,
+          82,
+          83,
+          96,
+          97,
+          98,
+          99,
+          101,
+          102
+        ]
+      },
+      {
+        "column": "UnitPrice",
+        "method": "iqr",
+        "non_null_count": 541909,
+        "outlier_count": 39627,
+        "outlier_percentage": 7.3125,
+        "lower_bound": -3.07,
+        "upper_bound": 8.45,
+        "min_outlier": -11062.06,
+        "max_outlier": 38970.0,
+        "sample_indices": [
+          16,
+          45,
+          65,
+          141,
+          151,
+          152,
+          153,
+          163,
+          167,
+          168,
+          173,
+          197,
+          204,
+          207,
+          208,
+          211,
+          216,
+          246,
+          252,
+          294,
+          302,
+          332,
+          333,
+          376,
+          378
+        ]
+      },
+      {
+        "column": "CustomerID",
+        "method": "iqr",
+        "non_null_count": 406829,
+        "outlier_count": 0,
+        "outlier_percentage": 0.0,
+        "lower_bound": 9696.0,
+        "upper_bound": 21048.0,
+        "min_outlier": null,
+        "max_outlier": null,
+        "sample_indices": []
+      }
+    ]
+  },
+  "type_validation": {
+    "total_columns": 8,
+    "columns_requiring_attention": 2,
+    "is_valid": true,
+    "column_dtypes": {
+      "InvoiceNo": "object",
+      "StockCode": "object",
+      "Description": "object",
+      "Quantity": "int64",
+      "InvoiceDate": "datetime64[us]",
+      "UnitPrice": "float64",
+      "CustomerID": "float64",
+      "Country": "str"
+    },
+    "issues": [
+      {
+        "column": "InvoiceNo",
+        "dtype": "object",
+        "issue_type": "mixed_types",
+        "severity": "warning",
+        "message": "Contains mixed Python types: ['int', 'str'].",
+        "details": {
+          "python_types": [
+            "int",
+            "str"
+          ]
+        }
+      },
+      {
+        "column": "InvoiceNo",
+        "dtype": "object",
+        "issue_type": "numeric_as_string",
+        "severity": "warning",
+        "message": "98.7% of sampled values look numeric but are stored as text.",
+        "details": {
+          "numeric_parse_ratio": 0.987
+        }
+      },
+      {
+        "column": "StockCode",
+        "dtype": "object",
+        "issue_type": "mixed_types",
+        "severity": "warning",
+        "message": "Contains mixed Python types: ['int', 'str'].",
+        "details": {
+          "python_types": [
+            "int",
+            "str"
+          ]
+        }
+      }
+    ]
+  },
+  "leakage_risks": {
+    "target_column": null,
+    "features_checked": 0,
+    "has_risks": false,
+    "warnings": [],
+    "disclaimer": "Heuristic screening highlights suspicious statistical or naming patterns only. It cannot guarantee detection of temporal, pipeline, or domain leakage."
+  }
+}

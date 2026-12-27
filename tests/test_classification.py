@@ -11,7 +11,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.svm import LinearSVC
 
 from mlquality.evaluation import EvaluationConfig, ModelEvaluator
-from mlquality.evaluation.classification import analyze_thresholds, evaluate_classification
+from mlquality.evaluation.classification import (
+    ClassificationMetricsResult,
+    analyze_thresholds,
+    evaluate_classification,
+)
 from mlquality.evaluation.confusion_matrix import (
     compute_confusion_matrix,
     resolve_class_labels,
@@ -43,6 +47,7 @@ class TestClassificationEvaluation(unittest.TestCase):
         )
         self.assertEqual(res.task, "classification")
         metrics = res.metrics()
+        assert isinstance(metrics, ClassificationMetricsResult)
         self.assertGreater(metrics.accuracy, 0.5)
         self.assertIsNotNone(metrics.roc_auc)
         self.assertEqual(res.confusion_matrix().matrix.shape, (2, 2))
@@ -68,7 +73,9 @@ class TestClassificationEvaluation(unittest.TestCase):
         res = ModelEvaluator(
             EvaluationConfig(labels=[0, 1, 2], average="macro")
         ).evaluate(model, X_te, y_te)
-        self.assertFalse(res.metrics().is_binary)
+        multiclass_metrics = res.metrics()
+        assert isinstance(multiclass_metrics, ClassificationMetricsResult)
+        self.assertFalse(multiclass_metrics.is_binary)
         self.assertEqual(res.confusion_matrix().labels, [0, 1, 2])
         self.assertTrue(res.roc_auc().available)
         self.assertEqual(len(res.roc_auc().per_class_auc), 3)
@@ -122,6 +129,27 @@ class TestClassificationEvaluation(unittest.TestCase):
 
         thr = analyze_thresholds([0, 0, 1, 1], [0.1, 0.4, 0.7, 0.9], thresholds=[0.3, 0.5])
         self.assertEqual(len(thr.records), 2)
+
+        with self.assertRaises(ConfigurationError):
+            analyze_thresholds([0, 1], [0.2, 0.8], thresholds=[])
+
+        with self.assertRaises(DataValidationError):
+            analyze_thresholds([0, 1], [0.2, np.inf])
+
+        # Custom labels reversed vs model.classes_ still indexes positive class column correctly
+        class _DummyModel:
+            classes_ = np.array([0, 1])
+
+        proba_2d = np.array([[0.9, 0.1], [0.8, 0.2], [0.2, 0.8], [0.1, 0.9]])
+        thr_reordered = analyze_thresholds(
+            [0, 0, 1, 1],
+            proba_2d,
+            labels=[1, 0],
+            pos_label=1,
+            thresholds=[0.5],
+            model=_DummyModel(),
+        )
+        self.assertEqual(thr_reordered.records[0]["accuracy"], 1.0)
 
 
 if __name__ == "__main__":

@@ -46,10 +46,8 @@ dependencies = [
 [project.optional-dependencies]
 viz = [
     "matplotlib>=3.7",
-    "seaborn>=0.12",
 ]
 reports = [
-    "jinja2>=3.1",
     "matplotlib>=3.7",
 ]
 dev = [
@@ -61,14 +59,14 @@ dev = [
     "twine>=5.0",
 ]
 all = [
-    "mlquality[viz,reports]",
+    "matplotlib>=3.7",
 ]
 
 [project.urls]
-Homepage = "https://github.com/mlquality/mlquality"
-Documentation = "https://github.com/mlquality/mlquality#readme"
-Repository = "https://github.com/mlquality/mlquality"
-Issues = "https://github.com/mlquality/mlquality/issues"
+Homepage = "https://github.com/mihirsolanki3/mlquality"
+Documentation = "https://github.com/mihirsolanki3/mlquality#readme"
+Repository = "https://github.com/mihirsolanki3/mlquality"
+Issues = "https://github.com/mihirsolanki3/mlquality/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]

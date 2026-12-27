@@ -330,6 +330,7 @@ class ModelEvaluator:
                         thresholds=cfg.thresholds,
                         labels=cls_res.labels,
                         pos_label=cfg.pos_label,
+                        model=model,
                     )
                 except Exception:
                     threshold_res = None

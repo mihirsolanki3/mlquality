@@ -173,7 +173,8 @@ def evaluate_classification(
     else:
         if average not in ("binary", "micro", "macro", "weighted"):
             raise ConfigurationError(
-                f"Unsupported average='{average}'. Choose 'binary', 'micro', 'macro', or 'weighted'."
+                f"Unsupported average='{average}'. "
+                "Choose 'binary', 'micro', 'macro', or 'weighted'."
             )
         if average == "binary" and not is_binary:
             raise ConfigurationError(
@@ -295,7 +296,7 @@ def evaluate_classification(
     if y_proba is not None and len(pd.Series(y_true_arr).dropna().unique()) >= 2:
         try:
             ll_val = float(log_loss(y_true_arr, y_proba, labels=resolved_labels))
-        except Exception:
+        except (ValueError, TypeError):
             ll_val = None
 
     metrics_res = ClassificationMetricsResult(
@@ -321,6 +322,7 @@ def analyze_thresholds(
     thresholds: Sequence[float] | None = None,
     labels: Sequence[Any] | None = None,
     pos_label: Any | None = None,
+    model: Any | None = None,
 ) -> ThresholdAnalysisResult:
     """Evaluate precision, recall, F1, and accuracy across probability thresholds."""
     y_true_arr = np.asarray(y_true)
@@ -329,7 +331,7 @@ def analyze_thresholds(
     if bool(pd.Series(y_true_arr).isna().any()):
         raise DataValidationError("'y_true' must not contain missing values.")
 
-    resolved_labels = resolve_class_labels(y_true_arr, labels=labels)
+    resolved_labels = resolve_class_labels(y_true_arr, labels=labels, model=model)
     if len(resolved_labels) != 2:
         raise ModelEvaluationError(
             "Threshold analysis is supported only for binary classification tasks."
@@ -348,15 +350,26 @@ def analyze_thresholds(
             f"Mismatched lengths: y_true has {len(y_true_arr)} samples, "
             f"but y_proba has {len(proba_arr)}."
         )
-    if bool(np.any(np.isnan(proba_arr))):
-        raise DataValidationError("'y_proba' must not contain NaN values.")
+    if not bool(np.all(np.isfinite(proba_arr))):
+        raise DataValidationError(
+            "'y_proba' must contain only finite values (no NaN or Inf)."
+        )
 
     if proba_arr.ndim == 2:
         if proba_arr.shape[1] != 2:
             raise ModelEvaluationError(
-                f"Expected 2 probability columns for binary threshold analysis, got {proba_arr.shape[1]}."
+                "Expected 2 probability columns for binary threshold analysis, "
+                f"got {proba_arr.shape[1]}."
             )
-        pos_scores = proba_arr[:, resolved_labels.index(positive)]
+        if model is not None and hasattr(model, "classes_"):
+            model_classes = list(model.classes_)
+            if len(model_classes) == 2 and positive in model_classes:
+                pos_col = model_classes.index(positive)
+            else:
+                pos_col = resolved_labels.index(positive)
+        else:
+            pos_col = resolved_labels.index(positive)
+        pos_scores = proba_arr[:, pos_col]
     elif proba_arr.ndim == 1:
         pos_scores = proba_arr
     else:
@@ -367,7 +380,9 @@ def analyze_thresholds(
         if thresholds is not None
         else [round(0.1 * i, 2) for i in range(1, 10)]
     )
-    if not thresh_list or any(not (0.0 <= t <= 1.0) for t in thresh_list):
+    if not thresh_list:
+        raise ConfigurationError("'thresholds' cannot be empty.")
+    if any(not (0.0 <= t <= 1.0) for t in thresh_list):
         raise ConfigurationError("All thresholds must lie in [0.0, 1.0].")
 
     y_bin = np.asarray(y_true_arr == positive, dtype=int)

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from typing import Any, Literal
+from typing import Any, Literal, overload
 
 import numpy as np
 import pandas as pd
@@ -246,6 +246,14 @@ def validate_models_dict(models: Mapping[str, Any]) -> dict[str, Any]:
             )
         validated[name] = estimator
     return validated
+
+
+@overload
+def to_serializable(value: Mapping[Any, Any]) -> dict[str, Any]: ...
+
+
+@overload
+def to_serializable(value: Any) -> Any: ...
 
 
 def to_serializable(value: Any) -> Any:

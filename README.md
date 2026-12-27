@@ -48,7 +48,7 @@ pip install "mlquality[all]"
 For local development:
 
 ```bash
-git clone https://github.com/mlquality/mlquality.git
+git clone https://github.com/mihirsolanki3/mlquality.git
 cd mlquality
 pip install -e ".[all,dev]"
 ```
